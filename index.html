@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Extreme Panel Demo</title>
+
+<style>
+body{
+  margin:0;
+  height:200vh;
+  background:#0b0014;
+  font-family:Arial, sans-serif;
+}
+
+/* Painel */
+#painel{
+  position:fixed;
+  top:120px;
+  right:20px;
+  width:260px;
+  background:#14001f;
+  color:#d38bff;
+  border:2px solid #b84dff;
+  border-radius:14px;
+  box-shadow:0 0 20px #b84dff;
+  z-index:9999;
+  animation:fadeIn .6s;
+}
+
+/* Topo */
+#topo{
+  padding:10px;
+  text-align:center;
+  font-weight:bold;
+  cursor:move;
+  background:linear-gradient(90deg,#5a189a,#b84dff,#5a189a);
+  color:#fff;
+  border-radius:12px 12px 0 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+#min{
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* Conteúdo */
+#conteudo{
+  padding:12px;
+}
+
+.opcao{
+  display:flex;
+  justify-content:space-between;
+  margin:7px 0;
+}
+
+input[type=checkbox]{
+  accent-color:#b84dff;
+}
+
+button{
+  width:100%;
+  margin-top:10px;
+  padding:10px;
+  background:#b84dff;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+  color:#000;
+}
+button:hover{
+  background:#9d2bff;
+}
+
+/* Login */
+#login{
+  padding:12px;
+}
+#login input{
+  width:100%;
+  margin:5px 0;
+  padding:6px;
+  border-radius:6px;
+  border:none;
+}
+
+/* Animações */
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(.9)}
+  to{opacity:1; transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="painel">
+  <div id="topo">
+    EXTREME PANEL
+    <span id="min">−</span>
+  </div>
+
+  <!-- LOGIN  -->
+  <div id="login">
+    <input placeholder="Usuário">
+    <input type="password" placeholder="Senha">
+    <button onclick="entrar()">ENTRAR</button>
+  </div>
+
+  <!-- PAINEL -->
+  <div id="conteudo" style="display:none">
+    <div class="opcao"><span>Aimbot</span><input type="checkbox"></div>
+    <div class="opcao"><span>ESP</span><input type="checkbox"></div>
+    <div class="opcao"><span>No Recoil</span><input type="checkbox"></div>
+    <div class="opcao"><span>Headshot</span><input type="checkbox"></div>
+    <div class="opcao"><span>Auxílio Mira</span><input type="checkbox"></div>
+
+    <button onclick="demo( )">INJETAR (DEMO)</button>
+  </div>
+</div>
+
+<script>
+/* Login fake */
+function entrar(){
+  document.getElementById("login").style.display="none";
+  document.getElementById("conteudo").style.display="block";
+}
+/* Demo */
+function demo(){
+  alert("Painel ativado com sucesso!");
+}
+
+/* Minimizar */
+let aberto=true;
+document.getElementById("min").onclick=()=>{
+  aberto=!aberto;
+  document.getElementById("conteudo").style.display=aberto?"block":"none";
+};
+
+/* Arrastar */
+const painel=document.getElementById("painel");
+const topo=document.getElementById("topo");
+let mover=false,x=0,y=0;
+
+topo.onmousedown=e=>{
+  mover=true;
+  x=e.clientX-painel.offsetLeft;
+  y=e.clientY-painel.offsetTop;
+};
+document.onmousemove=e=>{
+  if(mover){
+    painel.style.left=(e.clientX-x)+"px";
+    painel.style.top=(e.clientY-y)+"px";
+  }
+};
+document.onmouseup=()=>mover=false;
+</script>
+
+</body>
+</html>
